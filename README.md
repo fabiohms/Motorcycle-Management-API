@@ -2,7 +2,7 @@
 
 A complete REST API for managing motorcycles, couriers, and rentals built with .NET 8, Entity Framework Core, PostgreSQL, RabbitMQ, and Redis.
 
-## ??? Architecture
+## Architecture
 
 - **API**: ASP.NET Core 8.0 Web API
 - **Database**: PostgreSQL with Entity Framework Core
@@ -10,7 +10,7 @@ A complete REST API for managing motorcycles, couriers, and rentals built with .
 - **Cache**: Redis for notifications and caching
 - **Containerization**: Docker & Docker Compose
 
-## ?? Features
+## Features
 
 - **Motorcycle Management**: Register, query, update plates, and remove motorcycles
 - **Courier Management**: Register couriers with CNH validation and image upload
@@ -19,7 +19,7 @@ A complete REST API for managing motorcycles, couriers, and rentals built with .
 - **API Documentation**: Swagger/OpenAPI integration
 - **Health Checks**: Built-in health monitoring
 
-## ??? Prerequisites
+## Prerequisites
 
 Before you begin, ensure you have the following installed:
 
@@ -27,7 +27,7 @@ Before you begin, ensure you have the following installed:
 - [.NET 8 SDK](https://dotnet.microsoft.com/download/dotnet/8.0) (optional, for local development)
 - [Git](https://git-scm.com/) (to clone the repository)
 
-## ?? Quick Start (Docker - Recommended)
+## Quick Start (Docker - Recommended)
 
 ### 1. Clone the Repository
 ```bash
@@ -72,7 +72,7 @@ docker-compose -f docker-compose.dev.yml ps
 | **PostgreSQL** | localhost:5432 | postgres/postgres |
 | **Redis** | localhost:6379 | (no auth) |
 
-## ?? API Endpoints
+## API Endpoints
 
 ### Motorcycles (`/motos`)
 - `POST /motos` - Register a new motorcycle
@@ -88,7 +88,7 @@ docker-compose -f docker-compose.dev.yml ps
 - `POST /locacao` - Create a new rental
 - `PUT /locacao/{id}/devolucao` - Return rental and calculate total
 
-## ?? Testing the API
+## Testing the API
 
 ### 1. Register a Motorcycle
 ```json
@@ -110,7 +110,7 @@ Content-Type: application/json
 
 {
   "identificador": "courier-001",
-  "nome": "Jo„o Silva",
+  "nome": "Jo√£o Silva",
   "cnpj": "12.345.678/0001-90",
   "data_nascimento": "1990-05-15",
   "numero_cnh": "12345678901",
@@ -130,7 +130,7 @@ Content-Type: application/json
 }
 ```
 
-## ?? Development Setup (Local API)
+## Development Setup (Local API)
 
 If you prefer to run the API locally while using Docker for dependencies:
 
@@ -151,7 +151,7 @@ This approach is useful for:
 - Hot reload during development
 - Direct access to application logs
 
-## ?? Environment Configuration
+## Environment Configuration
 
 The application uses different configurations for different environments:
 
@@ -164,7 +164,7 @@ The application uses different configurations for different environments:
 - **RabbitMQ**: `guest/guest`
 - **Redis**: No authentication
 
-## ?? Docker Commands
+## Docker Commands
 
 ### Essential Commands
 ```bash
@@ -200,7 +200,7 @@ docker exec -it motorcycle-api bash
 docker exec -it motorcyclemanagementapi-postgres-1 psql -U postgres -d motorcycle
 ```
 
-## ?? Monitoring & Logs
+## Monitoring & Logs
 
 ### Health Checks
 - API Health: http://localhost:5000/health
@@ -229,7 +229,7 @@ docker exec -it motorcyclemanagementapi-postgres-1 psql -U postgres -d motorcycl
 SELECT * FROM motorcycle_notifications;
 ```
 
-## ?? Event System
+## Event System
 
 The application includes an event-driven notification system:
 
@@ -243,11 +243,11 @@ The application includes an event-driven notification system:
 SELECT * FROM motorcycle_notifications WHERE "Year" = 2024;
 ```
 
-## ??? Troubleshooting
+## Troubleshooting
 
 ### Common Issues
 
-#### ?? Database Connection Errors
+#### Database Connection Errors
 ```
 Error: Failed to connect to 127.0.0.1:5432
 Connection refused
@@ -283,13 +283,13 @@ docker-compose -f docker-compose.dev.yml restart api
 # Solution: Start Docker Desktop and wait for it to be ready
 ```
 
-#### ?? Port Already in Use
+#### Port Already in Use
 ```bash
 # Error: Port 5000 is already allocated
 # Solution: Stop other services or change ports in docker-compose.dev.yml
 ```
 
-#### ?? API Container Keeps Restarting
+#### API Container Keeps Restarting
 ```bash
 # Check API logs for detailed error information
 docker-compose -f docker-compose.dev.yml logs api
@@ -300,7 +300,7 @@ docker-compose -f docker-compose.dev.yml logs api
 # 3. Configuration issues (check environment variables)
 ```
 
-#### ?? RabbitMQ Connection Issues
+#### RabbitMQ Connection Issues
 ```bash
 # Check RabbitMQ status
 docker-compose -f docker-compose.dev.yml ps rabbitmq
@@ -312,7 +312,7 @@ docker-compose -f docker-compose.dev.yml ps rabbitmq
 docker-compose -f docker-compose.dev.yml restart rabbitmq
 ```
 
-### ? Startup Success Indicators
+### Startup Success Indicators
 
 Look for these signs that everything is working:
 
@@ -351,30 +351,30 @@ docker-compose -f docker-compose.dev.yml up -d --build
 # Monitor with: docker-compose -f docker-compose.dev.yml logs -f
 ```
 
-## ?? Project Structure
+## Project Structure
 
 ```
 MotorcycleManagementApi/
-??? Controllers/              # API Controllers
-??? Domain/                   # Domain entities and interfaces
-?   ??? Entities/            # Business entities
-?   ??? Events/              # Domain events
-?   ??? Repositories/        # Repository interfaces
-?   ??? ValueObjects/        # Value objects
-??? Application/             # Application layer
-?   ??? DTOs/               # Data Transfer Objects
-?   ??? UseCases/           # Use case implementations
-??? Infrastructure/         # Infrastructure layer
-?   ??? Consumers/          # Event consumers
-?   ??? Messaging/          # RabbitMQ implementation
-?   ??? Persistence/        # EF Core & database
-?   ??? Storage/            # File storage
-??? docker-compose.dev.yml  # Docker services
-??? Dockerfile             # API container definition
-??? README.md              # This file
+__  Controllers/              # API Controllers
+__  Domain/                   # Domain entities and interfaces
+|__  Entities/            # Business entities
+|__  Events/              # Domain events
+|__  Repositories/        # Repository interfaces
+|__  ValueObjects/        # Value objects
+__  Application/             # Application layer
+|__ DTOs/               # Data Transfer Objects
+|__ UseCases/           # Use case implementations
+__  Infrastructure/         # Infrastructure layer
+|__ Consumers/          # Event consumers
+|__ Messaging/          # RabbitMQ implementation
+|__ Persistence/        # EF Core & database
+|__ Storage/            # File storage
+__ docker-compose.dev.yml  # Docker services
+__ Dockerfile             # API container definition
+__ README.md              # This file
 ```
 
-## ?? Contributing
+## Contributing
 
 1. Fork the repository
 2. Create a feature branch
@@ -382,13 +382,13 @@ MotorcycleManagementApi/
 4. Test your changes using Docker Compose
 5. Submit a pull request
 
-## ?? License
+## License
 
 This project is licensed under the MIT License.
 
 ---
 
-## ?? Need Help?
+## Need Help?
 
 If you encounter any issues:
 
@@ -398,7 +398,7 @@ If you encounter any issues:
 4. Check the health endpoint: http://localhost:5000/health
 5. Try the complete reset procedure if nothing else works
 
-### ?? Support Checklist
+### Support Checklist
 
 Before seeking help, please provide:
 - [ ] Output of `docker-compose -f docker-compose.dev.yml ps`
@@ -406,4 +406,4 @@ Before seeking help, please provide:
 - [ ] Health check result: `curl http://localhost:5000/health`
 - [ ] Your operating system and Docker Desktop version
 
-**Happy coding!** ??
+**Happy coding!**
